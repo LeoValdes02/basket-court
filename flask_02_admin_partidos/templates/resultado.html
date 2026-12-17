@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block contenido %}
+<article>
+{% if cancelado %}
+  <h1>Pago interrumpido</h1>
+  <p>La reserva queda sin confirmar. Puedes volver a intentarlo.</p>
+  <a href="/detalles-partido/{{ cancelado }}">Volver al partido</a>
+{% elif estado == 'Confirmada (Stripe test)' %}
+  <h1>Reserva confirmada</h1><p>Stripe ha validado el pago en modo de prueba.</p>
+{% elif estado == 'Pendiente' %}
+  <h1>Pago pendiente de verificación</h1>
+  <p>Actualiza esta página en unos segundos para comprobar el estado de la reserva.</p>
+  <a href="">Actualizar estado</a>
+{% else %}
+  <h1>Reserva sin confirmar</h1><p>{{ estado }}</p>
+{% endif %}
+</article>
+<a class="btn" href="/">Ver partidos</a>
+{% endblock %}

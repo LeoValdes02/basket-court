@@ -1,0 +1,76 @@
+<div class="contenido">
+  <a routerLink="/partidos" queryParamsHandling="preserve">← Volver a partidos</a>
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+  @if (partido(); as p) {
+    <article class="panel">
+      @if (p.imagen) {
+        <img class="portada" [src]="'/media/' + p.imagen" alt="" />
+      }
+      <div class="cabecera">
+        <time>{{ fecha(p.fecha) }} · {{ p.fecha.slice(11) }}</time>
+        <button
+          class="like"
+          [attr.aria-pressed]="p.activo"
+          [class.activo]="p.activo"
+          (click)="like()"
+          [disabled]="cambiando()"
+        >
+          <span aria-hidden="true">{{ p.activo ? '♥' : '♡' }}</span>
+          {{ p.activo ? 'Quitar de favoritos' : 'Me gusta' }} · {{ p.likes }}
+        </button>
+      </div>
+      <h1>{{ p.equipo_local }} <em>vs</em> {{ p.equipo_visitante }}</h1>
+      <p class="lugar"><i class="pin" aria-hidden="true"></i>{{ p.pabellon }} · {{ p.ciudad }}</p>
+      @if (p.puntos_local !== null) {
+        <h2>{{ p.puntos_local }} - {{ p.puntos_visitante }}</h2>
+      }
+      <p>{{ p.notas }}</p>
+      <div class="acciones">
+        @if (p.estado === 'Programado') {
+          <strong>{{ precio(p.precio_entrada) }} por entrada</strong>
+          <a class="boton" [routerLink]="['/registro-reserva', p.id]" queryParamsHandling="preserve"
+            >Reservar entradas</a
+          >
+        } @else {
+          <strong>{{ p.estado }} · Reservas no disponibles</strong>
+        }
+      </div>
+    </article>
+    <section class="panel">
+      <h2>Comentarios ({{ comentarios().length }})</h2>
+      <form #form="ngForm" (ngSubmit)="form.valid && comentar()">
+        <label
+          >Nombre<input
+            name="nombre"
+            [(ngModel)]="nombre"
+            required
+            minlength="2"
+            maxlength="50"
+            autocomplete="given-name"
+        /></label>
+        <label
+          >Comentario<textarea
+            name="texto"
+            [(ngModel)]="texto"
+            required
+            minlength="2"
+            maxlength="500"
+            rows="3"
+          ></textarea>
+        </label>
+        @if (errorComentario()) {
+          <p class="error" role="alert">{{ errorComentario() }}</p>
+        }
+        <button [disabled]="enviando() || !form.valid">Publicar comentario</button>
+      </form>
+      @for (c of comentarios(); track c.id) {
+        <article class="comentario">
+          <strong>{{ c.nombre }}</strong>
+          <p>{{ c.texto }}</p>
+        </article>
+      }
+    </section>
+  }
+</div>

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Reservas</h1>
+{% for r in reservas %}
+<article>
+  <strong>#{{ r.id }} · {{ r.equipo_local }} vs {{ r.equipo_visitante }} · {{ r.fecha }}</strong>
+  <p>{{ r.nombre }} {{ r.apellidos }} · {{ r.email }} · {{ r.telefono }}</p>
+  <p>{{ r.cantidad }} {{ 'entrada' if r.cantidad == 1 else 'entradas' }} · {{ ('%.2f'|format(r.total))|replace('.',',') }} € · {{ r.estado }}</p>
+</article>
+{% else %}
+  <p>No hay reservas.</p>
+{% endfor %}
+{% endblock %}

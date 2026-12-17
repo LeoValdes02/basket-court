@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block contenido %}
+<h1>Gestión de partidos</h1><a class="btn" href="{{ url_for('editar') }}">Nuevo partido</a>
+{% for p in partidos %}
+<article><h2>{{ p.equipo_local }} · {{ p.equipo_visitante }}</h2>
+<p>{{ p.pabellon }}, {{ p.ciudad }} · {{ p.fecha }} · {{ p.estado }}</p>
+<a href="{{ url_for('editar', id=p.id) }}">Editar</a> ·
+<a href="{{ url_for('reservas', id=p.id) }}">Ver reservas</a>
+<form class="inline" method="post" action="{{ url_for('borrar', id=p.id) }}" onsubmit="return confirm('¿Borrar partido?')">
+<input type="hidden" name="csrf" value="{{ csrf() }}"><button>Borrar</button></form></article>
+{% else %}<p>No hay partidos.</p>{% endfor %}
+{% endblock %}

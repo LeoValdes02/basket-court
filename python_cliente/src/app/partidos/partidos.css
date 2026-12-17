@@ -1,0 +1,221 @@
+.hero {
+  background: #010916 url('/canasta.png') center 43% / cover;
+  color: #fff;
+}
+.hero .ancho {
+  padding-block: 46px 50px;
+}
+h1 {
+  font-size: clamp(46px, 4.7vw, 72px);
+  line-height: 1.01;
+  margin: 0 0 28px;
+  letter-spacing: -0.052em;
+  font-weight: 800;
+}
+h1 em {
+  color: #ff853e;
+  font-style: normal;
+}
+.buscar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(510px, 55%);
+  padding: 6px 6px 6px 18px;
+  background: #fff;
+  border-radius: 12px;
+}
+.buscar input {
+  background: #fff;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+  flex: 1;
+  padding: 10px 4px;
+  outline: none;
+}
+.buscar:focus-within {
+  box-shadow: 0 0 0 3px #ff803f;
+}
+.lupa {
+  width: 15px;
+  height: 15px;
+  border: 2px solid #627186;
+  border-radius: 50%;
+  position: relative;
+  margin-right: 4px;
+}
+.lupa:after {
+  content: '';
+  position: absolute;
+  top: 11px;
+  left: 10px;
+  width: 7px;
+  height: 2px;
+  background: #627186;
+  transform: rotate(46deg);
+}
+.lista {
+  margin-block: 36px 64px;
+}
+h2 small {
+  color: #636f81;
+  font-size: 16px;
+  letter-spacing: 0;
+  font-weight: 500;
+  vertical-align: middle;
+}
+.pestanas {
+  display: flex;
+  border-radius: 10px;
+  padding: 4px;
+  background: #e4e9f0;
+}
+.pestanas button {
+  padding: 7px 16px;
+  border-radius: 7px;
+  background: transparent;
+  color: #4b5a70;
+  font-size: 14px;
+}
+.pestanas .actual {
+  background: white;
+  color: #101a29;
+  box-shadow: 0 1px 3px #102e421c;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 22px 0;
+}
+.tarjeta {
+  border-radius: 15px;
+  border: 1px solid #dfe4ec;
+  padding: 16px 22px 0;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  box-shadow: 0 2px 3px #102e4205;
+}
+.portada {
+  width: calc(100% + 44px);
+  margin: -16px -22px 14px;
+  max-height: 160px;
+  object-fit: cover;
+}
+h3 {
+  margin: 14px 0 16px;
+  display: grid;
+  gap: 10px;
+  font-size: 20px;
+  letter-spacing: -0.55px;
+}
+.equipo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.equipo i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 32px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.03em;
+}
+.equipo strong {
+  margin-left: auto;
+}
+.pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 16px 0;
+  border-top: 1px solid #e4e9f0;
+  margin-top: auto;
+}
+.pie strong {
+  font-size: 19px;
+  letter-spacing: -0.4px;
+}
+.pie a {
+  font-size: 15px;
+}
+.pie a span {
+  color: #c94c0d;
+  font-size: 19px;
+  vertical-align: -1px;
+  margin-left: 4px;
+}
+.estado {
+  font-size: 14px;
+  color: #974106;
+  font-weight: 700;
+}
+.quitar {
+  margin-top: 14px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  padding: 5px 12px;
+  font-size: 14px;
+  background: #ffe5d4;
+}
+.centrado,
+.vacio {
+  text-align: center;
+  padding: 12px 0;
+}
+@media (max-width: 980px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .hero {
+    background-position: 51% center;
+    background-image:
+      linear-gradient(90deg, #030b18c9, #030b1880 53%, transparent 86%), url('/canasta.png');
+  }
+  .hero .ancho {
+    padding-block: 35px 28px;
+  }
+  h1 {
+    font-size: clamp(34px, 7vw, 44px);
+    margin-bottom: 36px;
+  }
+  .buscar {
+    width: 100%;
+    gap: 5px;
+    padding: 5px 5px 5px 12px;
+  }
+  .buscar button {
+    padding-inline: 13px;
+  }
+  .buscar input {
+    font-size: 14px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .lista {
+    margin-top: 23px;
+  }
+  .pestanas button {
+    padding: 6px 10px;
+  }
+  .tarjeta {
+    padding-inline: 18px;
+  }
+}

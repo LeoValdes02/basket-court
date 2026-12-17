@@ -1,0 +1,7 @@
+{
+  "/rest/**": { "target": "http://127.0.0.1:5000" },
+  "/admin": { "target": "http://127.0.0.1:5000" },
+  "/admin/**": { "target": "http://127.0.0.1:5000" },
+  "/media/**": { "target": "http://127.0.0.1:5000" },
+  "/resultado": { "target": "http://127.0.0.1:5000" }
+}

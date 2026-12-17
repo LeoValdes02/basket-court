@@ -1,0 +1,99 @@
+<div class="contenido">
+  <a [routerLink]="['/detalles-partido', id]" queryParamsHandling="preserve">← Volver al partido</a>
+  <section class="panel">
+    <h1>Reservar entradas</h1>
+    @if (partido(); as p) {
+      <div class="resumen">
+        <strong>{{ p.equipo_local }} vs {{ p.equipo_visitante }}</strong>
+        <p>{{ fecha(p.fecha) }} · {{ p.fecha.slice(11) }} · {{ p.pabellon }}, {{ p.ciudad }}</p>
+      </div>
+      @if (mensaje()) {
+        <p role="status">{{ mensaje() }}</p>
+        <a class="boton" routerLink="/partidos">Volver a partidos</a>
+      } @else if (p.estado !== 'Programado') {
+        <p>Este partido no admite reservas.</p>
+      } @else {
+        <form #form="ngForm" (ngSubmit)="form.valid && registrarReserva()">
+          <div class="campos">
+            <label
+              >Nombre<input
+                name="nombre"
+                autocomplete="given-name"
+                [(ngModel)]="reserva.nombre"
+                required
+                minlength="2"
+                maxlength="80"
+            /></label>
+            <label
+              >Apellidos<input
+                name="apellidos"
+                autocomplete="family-name"
+                [(ngModel)]="reserva.apellidos"
+                required
+                minlength="2"
+                maxlength="80"
+            /></label>
+            <label
+              >Email<input
+                type="email"
+                name="email"
+                autocomplete="email"
+                [(ngModel)]="reserva.email"
+                email
+                required
+                maxlength="80"
+            /></label>
+            <label
+              >Teléfono<input
+                type="tel"
+                name="telefono"
+                autocomplete="tel"
+                [(ngModel)]="reserva.telefono"
+                minlength="6"
+                maxlength="25"
+                required
+            /></label>
+          </div>
+          <label
+            >Entradas (1 a 10)<input
+              type="number"
+              name="cantidad"
+              [(ngModel)]="reserva.cantidad"
+              min="1"
+              max="10"
+              required
+          /></label>
+          @if (reserva.cantidad >= 1 && reserva.cantidad <= 10) {
+            <p class="total">
+              Total <strong>{{ precio(p.precio_entrada * reserva.cantidad) }}</strong>
+            </p>
+          }
+          @if (p.precio_entrada > 0) {
+            <p>
+              {{
+                p.stripe
+                  ? 'Pago de prueba con Stripe. Usa solo tarjetas de prueba.'
+                  : 'Simulación local sin cobro.'
+              }}
+            </p>
+          }
+          @if (form.submitted && !form.valid) {
+            <p class="error">Revisa los campos marcados antes de continuar.</p>
+          }
+          <button [disabled]="ocupado()">
+            {{
+              ocupado()
+                ? 'Procesando…'
+                : p.stripe && p.precio_entrada > 0
+                  ? 'Ir a Stripe (pruebas)'
+                  : 'Confirmar reserva'
+            }}
+          </button>
+        </form>
+      }
+    }
+    @if (error()) {
+      <p role="alert" class="error">{{ error() }}</p>
+    }
+  </section>
+</div>

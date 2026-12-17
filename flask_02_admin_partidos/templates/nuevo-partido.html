@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block contenido %}
+<h1>Datos del partido</h1><p class="error">{{ error or '' }}</p>
+<form class="panel" method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{ csrf() }}">
+{% for c, etiqueta in [('equipo_local','Equipo local'),('equipo_visitante','Equipo visitante'),('pabellon','Pabellón'),('ciudad','Ciudad')] %}
+<label for="{{ c }}">{{ etiqueta }}</label><input id="{{ c }}" name="{{ c }}" value="{{ p.get(c,'') }}" minlength="2" maxlength="100" required>
+{% endfor %}
+<label for="portada">Imagen del partido (opcional)</label><input id="portada" type="file" name="portada" accept="image/jpeg,image/png,image/webp">
+<label for="fecha">Fecha y hora</label><input type="datetime-local" id="fecha" name="fecha" value="{{ (p.get('fecha') or '')|replace(' ','T') }}" required>
+<label for="precio">Precio (€)</label><input id="precio" type="number" name="precio_entrada" min="0" max="99999" step="0.01" value="{{ p.get('precio_entrada',0) }}" required>
+{% for c, etiqueta in [('puntos_local','Puntos local'),('puntos_visitante','Puntos visitante')] %}
+<label for="{{ c }}">{{ etiqueta }}</label><input id="{{ c }}" type="number" name="{{ c }}" min="0" max="999" value="{{ p.get(c) if p.get(c) is not none else '' }}">
+{% endfor %}
+<label for="estado">Estado</label><select name="estado" id="estado">
+{% for e in estados %}<option {% if p.get('estado','Programado') == e %}selected{% endif %}>{{ e }}</option>{% endfor %}</select>
+<label for="notas">Notas</label><textarea id="notas" name="notas" maxlength="500">{{ p.get('notas','') }}</textarea>
+<p><button>Guardar</button> <a href="/admin">Volver</a></p></form>{% endblock %}

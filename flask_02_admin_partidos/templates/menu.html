@@ -1,0 +1,12 @@
+<header>
+  <strong>Basket Court</strong>
+  <a href="/">Web pública</a>
+  {% if session.get('admin') %}
+    <a href="/admin">Gestionar partidos</a>
+    <a href="/admin/reservas">Reservas</a>
+    <form class="inline" action="/admin/salir" method="post">
+      <input type="hidden" name="csrf" value="{{ csrf() }}">
+      <button>Salir</button>
+    </form>
+  {% endif %}
+</header>

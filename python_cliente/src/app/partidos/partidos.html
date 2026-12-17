@@ -1,0 +1,118 @@
+<section class="hero">
+  <div class="ancho">
+    <h1>Encuentra tu<br />próximo <em>partido</em></h1>
+    <form class="buscar" (ngSubmit)="buscar()" role="search">
+      <i aria-hidden="true" class="lupa"></i>
+      <input
+        type="search"
+        name="busqueda"
+        maxlength="100"
+        [(ngModel)]="busqueda"
+        placeholder="Equipo, ciudad o pabellón"
+        aria-label="Buscar partidos"
+      />
+      <button [disabled]="cargando()">Buscar</button>
+    </form>
+  </div>
+</section>
+<section class="ancho lista">
+  <div class="cabecera">
+    <h2>
+      {{ filtro ? 'Resultados' : 'Partidos' }} <small>{{ total() }}</small>
+    </h2>
+    <div class="pestanas" aria-label="Filtrar partidos">
+      <button
+        [class.actual]="!favoritos"
+        [attr.aria-pressed]="!favoritos"
+        (click)="buscar(false)"
+        [disabled]="cargando()"
+      >
+        Todos
+      </button>
+      <button
+        [class.actual]="favoritos"
+        [attr.aria-pressed]="favoritos"
+        (click)="buscar(true)"
+        [disabled]="cargando()"
+      >
+        Favoritos
+      </button>
+    </div>
+  </div>
+  @if (filtro) {
+    <button class="quitar" (click)="limpiar()">“{{ filtro }}” ×</button>
+  }
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+  <div class="grid">
+    @for (p of partidos(); track p.id) {
+      <article class="tarjeta">
+        @if (p.imagen) {
+          <img class="portada" [src]="'/media/' + p.imagen" alt="" />
+        }
+        <div class="cabecera">
+          <time>{{ fecha(p.fecha) }} <b>·</b> {{ p.fecha.slice(11) }}</time>
+          <button
+            class="like"
+            [class.activo]="p.activo"
+            [attr.aria-pressed]="p.activo"
+            [attr.aria-label]="
+              (p.activo ? 'Quitar de favoritos ' : 'Me gusta ') +
+              p.equipo_local +
+              ' vs ' +
+              p.equipo_visitante
+            "
+            (click)="like(p)"
+            [disabled]="cambiando() !== null"
+          >
+            <span aria-hidden="true">{{ p.activo ? '♥' : '♡' }}</span> {{ p.likes }}
+          </button>
+        </div>
+        <h3>
+          @for (nombre of [p.equipo_local, p.equipo_visitante]; track $index) {
+            <span class="equipo">
+              <i aria-hidden="true" [style.background]="equipo(nombre)[1]">{{
+                equipo(nombre)[0]
+              }}</i>
+              {{ nombre }}
+              @if (p.puntos_local !== null) {
+                <strong>{{ $first ? p.puntos_local : p.puntos_visitante }}</strong>
+              }
+            </span>
+          }
+        </h3>
+        <p class="lugar"><i aria-hidden="true" class="pin"></i>{{ p.pabellon }} · {{ p.ciudad }}</p>
+        <div class="pie">
+          @if (p.estado === 'Programado') {
+            <strong>{{ precio(p.precio_entrada) }}</strong>
+          } @else {
+            <span class="estado">{{ p.estado }}</span>
+          }
+          <a [routerLink]="['/detalles-partido', p.id]" queryParamsHandling="preserve"
+            >Ver partido <span aria-hidden="true">→</span></a
+          >
+        </div>
+      </article>
+    }
+  </div>
+  @if (!partidos().length && !cargando() && !error()) {
+    <div class="vacio">
+      <p>
+        {{
+          favoritos && !filtro
+            ? 'Pulsa el corazón de un partido para guardarlo aquí.'
+            : 'No hay partidos para esta búsqueda.'
+        }}
+      </p>
+      <button (click)="limpiar()">Ver todos los partidos</button>
+    </div>
+  }
+  @if (siguiente()) {
+    <div class="centrado">
+      <button class="secundario" (click)="cargar()" [disabled]="cargando()">
+        {{ cargando() ? 'Cargando…' : error() ? 'Reintentar' : 'Cargar más' }}
+      </button>
+    </div>
+  }
+</section>

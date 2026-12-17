@@ -1,0 +1,29 @@
+.acciones {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid #e1e6ee;
+  padding-top: 20px;
+  margin-top: 22px;
+}
+.comentario {
+  border-top: 1px solid #e1e6ee;
+  margin-top: 20px;
+  padding-top: 20px;
+}
+.comentario p {
+  white-space: pre-wrap;
+  margin: 5px 0;
+}
+h1 em {
+  color: #bd4a0b;
+  font-size: 0.7em;
+}
+.portada {
+  max-height: 300px;
+  object-fit: cover;
+  width: 100%;
+  margin-bottom: 20px;
+}
