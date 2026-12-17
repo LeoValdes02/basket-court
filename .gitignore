@@ -1,0 +1,12 @@
+node_modules/
+.angular/
+.venv/
+__pycache__/
+*.pyc
+*.db
+*.db-*
+.env
+.DS_Store
+.vscode/
+
+flask_02_admin_partidos/static/imagenes/*.jpg
